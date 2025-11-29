@@ -18,14 +18,21 @@ public interface ReviewService {
     List<Review> listAll();
 
     void deleteReview(int id);
-    //void updateUser(User user);
 
     List<Review> list(int start, int count);
-
 
     int getReviewCountByProductId(int pid);
 
     List<ReviewCustom> getReviewCustomsByProductId(int pid);
+
+    // New methods for reward feature
+    void updateReviewStatus(int reviewId, boolean reviewed, boolean display);
+
+    List<Review> listPendingReviews(int start, int count);
+
+    int getPendingReviewCount();
+
+    List<ReviewCustom> getDisplayReviewsByProductId(int pid);
 
 }
 

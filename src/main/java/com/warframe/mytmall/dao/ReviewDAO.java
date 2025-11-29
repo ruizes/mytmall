@@ -36,5 +36,10 @@ public interface ReviewDAO extends BaseDAO {
 
     int getReviewCountByProductId(int pid);
 
+    // New methods for reward feature
+    List<Review> listPendingReviews(int start, int count);
 
+    int getPendingReviewCount();
+
+    List<ReviewCustom> getDisplayReviewsByProductId(int pid);
 }

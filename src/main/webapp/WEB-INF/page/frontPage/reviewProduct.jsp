@@ -64,7 +64,7 @@
         <!--评价的具体Content-->
         <div class="reviewProductContentDiv">
             <!--表单评价内容的提交-->
-            <form method="post" action="commitReview.do">
+            <form method="post" action="commitReview.do" enctype="multipart/form-data">
                 <input type="hidden" name="pid" value="${product.id}">
                 <input type="hidden" name="uid" value="${user.id}">
                 <input type="hidden" name="oid" value="${order.id}">
@@ -75,7 +75,11 @@
                     <tbody>
                     <tr>
                         <td width="69px">评价商品</td>
-                        <td><textarea class="reviewProductTextArea" name="content"></textarea></td>
+                        <td><textarea class="reviewProductTextArea" name="content" placeholder="分享您的使用体验"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td width="69px">晒单图片</td>
+                        <td><input type="file" name="productImage" accept="image/*" class="form-control"></td>
                     </tr>
                     </tbody>
                 </table>

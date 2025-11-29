@@ -61,5 +61,28 @@ public class ReviewServiceImpl implements ReviewService {
         return reviewDAO.getReviewCustomsByProductId(pid);
     }
 
+    @Override
+    public void updateReviewStatus(int reviewId, boolean reviewed, boolean display) {
+        Review review = reviewDAO.getById(reviewId);
+        if (review != null) {
+            review.setReviewed(reviewed);
+            review.setDisplay(display);
+            reviewDAO.update(review);
+        }
+    }
 
+    @Override
+    public List<Review> listPendingReviews(int start, int count) {
+        return reviewDAO.listPendingReviews(start, count);
+    }
+
+    @Override
+    public int getPendingReviewCount() {
+        return reviewDAO.getPendingReviewCount();
+    }
+
+    @Override
+    public List<ReviewCustom> getDisplayReviewsByProductId(int pid) {
+        return reviewDAO.getDisplayReviewsByProductId(pid);
+    }
 }

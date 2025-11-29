@@ -15,6 +15,11 @@ public class Review {
     private User user;
     private Product product;
     private Date createDate;
+    // New fields for reward feature
+    private String imageUrl;
+    private int points;
+    private boolean reviewed;
+    private boolean display;
 
     public int getId() {
         return id;
@@ -54,5 +59,37 @@ public class Review {
 
     public void setCreateDate(Date createDate) {
         this.createDate = createDate;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public int getPoints() {
+        return points;
+    }
+
+    public void setPoints(int points) {
+        this.points = points;
+    }
+
+    public boolean isReviewed() {
+        return reviewed;
+    }
+
+    public void setReviewed(boolean reviewed) {
+        this.reviewed = reviewed;
+    }
+
+    public boolean isDisplay() {
+        return display;
+    }
+
+    public void setDisplay(boolean display) {
+        this.display = display;
     }
 }
