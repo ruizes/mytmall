@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warframe.mytmall.dao.OfflineMessageDAO">
+    <resultMap id="offlineMessageResultMap" type="com.warframe.mytmall.pojo.OfflineMessage">
+        <id column="id" property="id"/>
+        <result column="senderId" property="senderId"/>
+        <result column="receiverId" property="receiverId"/>
+        <result column="content" property="content"/>
+        <result column="sendTime" property="sendTime"/>
+        <result column="isRead" property="isRead"/>
+    </resultMap>
+
+    <select id="get" parameterType="int" resultMap="offlineMessageResultMap">
+        SELECT * FROM offline_message WHERE id = #{id}
+    </select>
+
+    <select id="list" resultMap="offlineMessageResultMap">
+        SELECT * FROM offline_message
+        <where>
+            <if test="senderId != null">AND senderId = #{senderId}</if>
+            <if test="receiverId != null">AND receiverId = #{receiverId}</if>
+        </where>
+        ORDER BY sendTime ASC
+    </select>
+
+    <insert id="add" parameterType="com.warframe.mytmall.pojo.OfflineMessage" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO offline_message(senderId, receiverId, content, sendTime, isRead)
+        VALUES(#{senderId}, #{receiverId}, #{content}, #{sendTime}, #{isRead})
+    </insert>
+
+    <update id="update" parameterType="com.warframe.mytmall.pojo.OfflineMessage">
+        UPDATE offline_message
+        <set>
+            <if test="senderId != null">senderId = #{senderId},</if>
+            <if test="receiverId != null">receiverId = #{receiverId},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="sendTime != null">sendTime = #{sendTime},</if>
+            <if test="isRead != null">isRead = #{isRead}</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="int">
+        DELETE FROM offline_message WHERE id = #{id}
+    </delete>
+
+    <select id="listByUser" parameterType="int" resultMap="offlineMessageResultMap">
+        SELECT * FROM offline_message
+        WHERE receiverId = #{userId}
+        ORDER BY sendTime ASC
+    </select>
+</mapper>
