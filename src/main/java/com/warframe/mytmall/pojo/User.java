@@ -14,6 +14,8 @@ public class User {
     private int id;
     private String name;
     private String password;
+    // New field for reward feature
+    private int points;
 
     public int getId() {
         return id;
@@ -39,5 +41,11 @@ public class User {
         this.password = password;
     }
 
+    public int getPoints() {
+        return points;
+    }
 
+    public void setPoints(int points) {
+        this.points = points;
+    }
 }

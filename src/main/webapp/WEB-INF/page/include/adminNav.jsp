@@ -16,5 +16,6 @@
         <a href="<%=request.getContextPath()%>/admin/category/admin_category_list.do" class="navbar-brand">分类管理</a>
         <a href="<%=request.getContextPath()%>/admin/user/admin_user_list.do" class="navbar-brand">用户管理</a>
         <a href="<%=request.getContextPath()%>/admin/order/admin_order_list.do" class="navbar-brand">订单管理</a>
+        <a href="<%=request.getContextPath()%>/admin/discount/list.do" class="navbar-brand">折扣活动管理</a>
     </nav>
 </div>
