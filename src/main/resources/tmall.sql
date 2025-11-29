@@ -101,6 +101,32 @@ CONSTRAINT fk_review_user FOREIGN KEY(uid) REFERENCES  `user`(id),
 CONSTRAINT fk_review_product FOREIGN KEY(pid) REFERENCES product(id)
 )ENGINE=INNODB DEFAULT CHARSET=utf8;
 
+#创建客服聊天消息表
+CREATE TABLE message(
+id INT NOT NULL AUTO_INCREMENT,
+senderId INT NOT NULL,
+receiverId INT NOT NULL,
+content TEXT NOT NULL,
+sendTime DATETIME NOT NULL,
+isRead INT NOT NULL DEFAULT 0,
+PRIMARY KEY(id),
+CONSTRAINT fk_message_sender FOREIGN KEY(senderId) REFERENCES `user`(id),
+CONSTRAINT fk_message_receiver FOREIGN KEY(receiverId) REFERENCES `user`(id)
+)ENGINE=INNODB DEFAULT CHARSET=utf8;
+
+#创建客服离线留言表
+CREATE TABLE offline_message(
+id INT NOT NULL AUTO_INCREMENT,
+senderId INT NOT NULL,
+receiverId INT NOT NULL,
+content TEXT NOT NULL,
+sendTime DATETIME NOT NULL,
+isRead INT NOT NULL DEFAULT 0,
+PRIMARY KEY(id),
+CONSTRAINT fk_offline_message_sender FOREIGN KEY(senderId) REFERENCES `user`(id),
+CONSTRAINT fk_offline_message_receiver FOREIGN KEY(receiverId) REFERENCES `user`(id)
+)ENGINE=INNODB DEFAULT CHARSET=utf8;
+
 
 
 

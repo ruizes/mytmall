@@ -437,5 +437,52 @@ public class ProductController {
         return map;
     }
 
+    /**
+     * 批量上传产品信息
+     * @param file Excel文件
+     * @param request HttpServletRequest
+     * @return 上传结果
+     */
+    @RequestMapping("admin_product_batchUploadPage.do")
+    public ModelAndView batchUploadPage() {
+        ModelAndView modelAndView = new ModelAndView();
+        modelAndView.setViewName("admin/batchUploadProduct");
+        return modelAndView;
+    }
+
+    @RequestMapping(value = "admin_product_batchUpload.do", method = RequestMethod.POST)
+    @ResponseBody
+    public Map<String, Object> batchUploadProduct(@RequestParam("file") CommonsMultipartFile file, HttpServletRequest request) {
+        Map<String, Object> resultMap = new HashMap<>();
+        try {
+            // 读取Excel文件
+            List<Product> productList = com.warframe.mytmall.util.ExcelUtil.readExcel(file);
+            
+            if (productList.isEmpty()) {
+                resultMap.put("status", "error");
+                resultMap.put("message", "Excel文件中没有有效数据");
+                return resultMap;
+            }
+            
+            // 批量插入产品
+            for (Product product : productList) {
+                // 确保分类存在
+                if (product.getCategory() != null && product.getCategory().getId() > 0) {
+                    Category category = categoryService.getCategoryById(product.getCategory().getId());
+                    product.setCategory(category);
+                    productService.addProduct(product);
+                }
+            }
+            
+            resultMap.put("status", "success");
+            resultMap.put("message", "批量上传成功，共上传" + productList.size() + "条产品信息");
+        } catch (Exception e) {
+            logger.error("批量上传产品失败:", e);
+            resultMap.put("status", "error");
+            resultMap.put("message", "批量上传失败: " + e.getMessage());
+        }
+        return resultMap;
+    }
+
 
 }

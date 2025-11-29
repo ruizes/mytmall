@@ -46,6 +46,10 @@
             </c:choose>
             </strong>件
             </a>
+            <!--客服聊天-->
+            <a href="#" id="chatButton">
+                <span class="glyphicon glyphicon-comment"></span> 在线客服
+            </a>
 
         </span>
 
